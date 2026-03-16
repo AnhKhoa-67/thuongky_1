@@ -1,0 +1,235 @@
+:root {
+    --bg-top: #d8e9db;
+    --bg-bottom: #f4efe5;
+    --card-bg: rgba(255, 252, 247, 0.82);
+    --card-border: rgba(85, 104, 92, 0.18);
+    --text-main: #223127;
+    --text-soft: #5f6f63;
+    --accent: #386641;
+    --accent-light: #e9f3e5;
+    --shadow: 0 30px 70px rgba(61, 80, 69, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Be Vietnam Pro", sans-serif;
+    color: var(--text-main);
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 35%), linear-gradient(145deg, var(--bg-top), var(--bg-bottom));
+}
+
+.stage {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+}
+
+.sheet {
+    width: min(980px, 100%);
+    background: var(--paper);
+    border: 2px dashed var(--ink-soft);
+    border-radius: var(--radius);
+    padding: 26px 26px 22px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+.sheet-title {
+    text-align: center;
+    letter-spacing: 0.18em;
+    font-weight: 800;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+}
+
+.sheet-rule {
+    border-top: 2px dashed var(--ink-soft);
+    margin: 18px 0 22px;
+}
+
+.sheet-rule-bottom {
+    margin: 22px 0 0;
+}
+
+.sheet-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.photo {
+    border: 2px solid var(--ink-soft);
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+    background: rgba(255, 255, 255, 0.66);
+}
+
+.photo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+    object-fit: cover;
+    object-position: center 24%;
+    border-radius: 10px;
+}
+
+.photo-caption {
+    margin-top: 10px;
+    text-align: center;
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.sheet-right {
+    border-left: 2px solid var(--ink-soft);
+    padding-left: 24px;
+    min-width: 0;
+}
+
+.right-head {
+    margin-bottom: 10px;
+}
+
+.right-title {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.06rem;
+    letter-spacing: 0.06em;
+}
+
+.right-underline {
+    margin-top: 10px;
+    border-top: 2px dashed var(--ink-soft);
+}
+
+.info-table {
+    margin-top: 16px;
+    display: grid;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.98rem;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 18px;
+    align-items: baseline;
+}
+
+.info-row dt {
+    font-weight: 600;
+}
+
+.info-row dd {
+    margin: 0;
+    position: relative;
+    padding-bottom: 2px;
+    min-width: 0;
+    color: rgba(28, 35, 32, 0.92);
+}
+
+.info-row dd::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.35em;
+    border-bottom: 1px dotted var(--ink-soft);
+}
+
+.info-row dd span {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    padding-right: 8px;
+    background: var(--paper);
+    word-break: break-word;
+}
+
+.info-row dd a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+.info-row dd a:hover {
+    border-bottom-color: var(--ink-soft);
+}
+
+.spacer {
+    height: 16px;
+}
+
+.hobbies {
+    margin-top: 18px;
+    font-family: var(--font-mono);
+}
+
+.hobbies-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.hobbies-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    color: rgba(28, 35, 32, 0.88);
+}
+
+.hobbies-list li {
+    position: relative;
+    padding-left: 18px;
+}
+
+.hobbies-list li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 760px) {
+    .sheet {
+        padding: 22px 18px 18px;
+    }
+    .sheet-grid {
+        grid-template-columns: 1fr;
+    }
+    .sheet-right {
+        border-left: 0;
+        padding-left: 0;
+        border-top: 2px solid var(--ink-soft);
+        padding-top: 18px;
+    }
+    .photo {
+        max-width: 340px;
+        margin: 0 auto;
+    }
+    .info-row {
+        grid-template-columns: 92px 1fr;
+        gap: 14px;
+    }
+}
